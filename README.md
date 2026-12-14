@@ -201,12 +201,12 @@ x > 50 and x <= 100
 ---
 
 Day3 Topics:
-result problem *
-math table problem for O/P formatting *
-restaurant problem *
-range function implementation *
+result problem _
+math table problem for O/P formatting _
+restaurant problem _
+range function implementation _
 functions in Python
-command line args *
+command line args \*
 
 DAY4 TOPICS:
 Default Args, Named Args, Return type in functions
@@ -229,24 +229,26 @@ Core Python functions
 ---
 
 ## range function in Python
+
 It takes a range of values and works on Right-Open basis.
 
-range(n)             [0, n-1] with increment of 1 (default)
-range(m, n)          [m, n-1] with default increment
-range(m, n , i)      [m, n-1] with increment of i
-range(n, m, -i)      [n, m+1, -i] with decrement of i
+range(n) [0, n-1] with increment of 1 (default)
+range(m, n) [m, n-1] with default increment
+range(m, n , i) [m, n-1] with increment of i
+range(n, m, -i) [n, m+1, -i] with decrement of i
 Consider m < n in all cases.
 
 def my_function():
-    print('hello world')
+print('hello world')
 
 def my_function(arg):
-    print(arg)
+print(arg)
 
 ## Core Python Functions
 
 len(), max(), min(), sum()
 sorted()
+
 ---
 
 i += 1
@@ -263,10 +265,11 @@ a[++i] = b[--j]-- // Highly Low Cohesive Code
 sum = x++ - --y
 
 ---
+
 import math
 
-Read N		7
-Read P		3
+Read N 7
+Read P 3
 
 Read N prices
 prices []
@@ -277,47 +280,48 @@ prices = [-30, -20, -4, -3, 1, 5, 8]
 
 sum = 0
 for i in range(p):
-	sum = sum + math.abs(array[i])
-	
-print sum 
-
+sum = sum + math.abs(array[i])
+print sum
 
 public class Demo extends Object {
-	public static voiud main(String args[]) {
-		Scanner scanner = new Scanner(System.in);
-		System.out.print("Enter number of shoes: ");
-		int n = scanner.nextInt():
-		System.out.print("Enter number of shoes Shreya and Mom can carry: ");
-		int p = scanner.nextInt():
-		System.out.println("Enter prices of " + n + " shoes");
-		int array[] = new int[n];
-		for(int i = 0; i < n; i++)
-			array[i] = scanner.nextInt();
-		
-		Arrays.sort(array);
-		int sum = 0;
-		for(int i = 0; i < p; i++)
-			if(array[i] < 0)
-				sum = sum + array[i];
-		System.out.println(sum);
-	}
+public static voiud main(String args[]) {
+Scanner scanner = new Scanner(System.in);
+System.out.print("Enter number of shoes: ");
+int n = scanner.nextInt():
+System.out.print("Enter number of shoes Shreya and Mom can carry: ");
+int p = scanner.nextInt():
+System.out.println("Enter prices of " + n + " shoes");
+int array[] = new int[n];
+for(int i = 0; i < n; i++)
+array[i] = scanner.nextInt();
+Arrays.sort(array);
+int sum = 0;
+for(int i = 0; i < p; i++)
+if(array[i] < 0)
+sum = sum + array[i];
+System.out.println(sum);
 }
+}
+
 ---
+
 ## PROBLEM SOLVING:
 
-1. *Understand the problem and be assured that you have no ambiguity. Remove/Isolate the unwanted information. Thus you end up getting the data/input. And the relevant information.
+1. \*Understand the problem and be assured that you have no ambiguity. Remove/Isolate the unwanted information. Thus you end up getting the data/input. And the relevant information.
 
-2. *Find the solution to the problem using a tested and proven technique or using trial and error method or may be by applying some mathematical formula.
+2. \*Find the solution to the problem using a tested and proven technique or using trial and error method or may be by applying some mathematical formula.
 3. Write the algorithm
-    Each step in the algorithm must SIMPLE, finite and unambigious.
-4. *Pscuecode
+   Each step in the algorithm must SIMPLE, finite and unambigious.
+4. \*Pscuecode
 5. Verfy the solution. Flow chart or Data Flow Diagram.
-    Check for Cyclomatic Complexity.
-6. *Code it!
+   Check for Cyclomatic Complexity.
+6. \*Code it!
 7. Unit testing (white box testing)
 8. Optimization
 9. Documentation
+
 ---
+
 # Searching & Sorting Algorithms:
 
 Linear Search
@@ -327,6 +331,7 @@ Insertion Sort
 Quick Sort
 
 # Steps to Study an Algorithm:
+
 1. How the algorithm works. Watch the simulation of the algorithm.
 2. Write the Algorithm (step by step procedure) and Pseudocode
 3. Code it!
@@ -336,6 +341,7 @@ Quick Sort
 7. Applications
 
 # Linear Seacrh
+
 Size of I/P data is N elements
 Best case scenario: 1st element is the search element
 So, number of searches is 1
@@ -348,28 +354,174 @@ In both the cases number of searches is N
 Thus WCE of Linear Search is O(N)
 
 ### Big-Oh Properties:
+
 1. It is used to find WCE of an algorithm. However we can find the other two as well.
 2. It considers N to be very big
 3. It does not give you the exact efficiency of the algorithm. Rather its duty is to give the ORDER in which the algorithm is.
-
 
 In Linear search, The average case scenario is that the element is found at mid of the data structure (Array). Thus the number of searches may be ~ N/2.
 So ACE of Linear search is O(N)
 
 ### Assigment:
+
 Implement find() and index() methods of str class.
 s = 'mandya karnataka'
 s.find('taka')
 s.find('mandya', 5)
 s.find('nataka', 2, 15)
+
 ---
+
 ## Binary Search
-I/P size is N 
+
+I/P size is N
 
 Let Number of iterations be X
 
-N   N/2    N/4     N/8   ............  8      4      2      1
-                                            2(2)   2(1)   2(0)
+N N/2 N/4 N/8 ............ 8 4 2 1
+2(2) 2(1) 2(0)
 N = 2(X-1)
 2 pow X = N
 X = LogN
+
+---
+
+# PHASE 2
+
+Day1 14-12-2026 MONDAY
+
+M
+N
+M > N
+M number of numbers is being transported
+Only N number of numbers are delivered
+Print the Missing numbers. If a number is missing more than once, print it once.
+
+Read M
+Read M numbers ORIGINAL_LIST
+Read N
+Read M numbers TRANSPORTED_LIST
+Sort both the lists
+Compare linearly (O(n))
+Add missing numbers to MISSING_NUMBERS
+Print set(MISSING_NUMBERS)
+
+---
+
+Algorithms:
+How the Algorithm Works (Solution)
+Write the Algorithm (Step by step procedure)
+Write the Pcseucode (Test it with Flow chart)
+Code it (Using Syntax/language like Java/C/Py)
+Discuss efficiencies
+Optimization
+Applications
+
+BUBBLE SORT
+
+Start from of one 2 Ends (Left or Right). Assume from L to R
+Compare consecutive elements
+Swap the elements if left element is bigger
+Continue to do this with every pair of elements until you reach end of unsorted array/list
+
+# By doing so you put one element in its final position. (Note that this task has O(n) efficiency)
+
+# Observe that while placing the last possible element in its final position, there is only one comparison.
+
+#Thus we are ledt with onely one element which need not be sorted.
+#Thus all one element array are always already sorted.
+
+for i from 1st element position to position of last but one element in entire (I/P) array do:
+for j from 1st ele position to last ele position in un-sorted array do:
+compare elements at positions j and j+1
+swap if ele at pos j is > ele at pos j+1
+def bubble_sort(array):
+for i in range(0, n-1):
+for j in range(0, n-1-i):
+if array[j] > array[j+1]:
+array[j], array[j+1] = array[j+1], array[j]
+
+The best case scenario of any sorting algorithm is when the elements of the I/P array are already fully or almost sorted.
+
+The worst case scenario of any sorting algorithm is when the elements of the I/P array are already fully or almost sorted but we have to sort it in reverse order.
+
+The BCE and WCE of the above solution is O(n2)
+Because in both the cases, the number of conditions checked are same.
+
+OPTIMIZED CODE:
+While comparing the elements in any of the ith loop, if we find that there are Zero swaps, then definitely the given array is sorted. Hence we can stop the sorting process.
+
+def bubble_sort(array):
+swap_count = 0
+condition_count = 0
+for i in range(0, len(array)-1):
+sorted = True
+for j in range(0, len(array)-1-i):
+condition_count += 1
+if array[j] > array[j+1]:
+array[j], array[j+1] = array[j+1], array[j]
+swap_count += 1
+sorted = False
+print(array)
+if sorted:
+break
+print(f'Swap Count = {swap_count}')
+print(f'Condition Count = {condition_count}')
+
+The BCE and WCE of the above solution are O(n) and O(n2) respectively. Because in both the cases, the number of conditions checked are different.
+
+## In the worst of the worst case scenario is when the numbder os swaps and the number of conditions are same.
+
+SELECTION SORT:
+Let us select the ith smallest element
+
+29, 23, 3, 7, 11, 13, 17, 5, 19, 2
+i = 0
+element = 2
+index = 9
+
+2, 3, 23, 7, 11, 13, 17, 5, 19, 29
+i = 1
+element = 3
+index = 2
+
+2, 3, 23, 7, 11, 13, 17, 5, 19, 29
+i = 2
+element = 5
+index = 7
+
+2, 3, 5, 7, 11, 13, 17, 23, 19, 29
+i = 3
+element = 7
+index = 3
+
+2, 3, 5, 7, 11, 13, 17, 23, 19, 29
+i = 4
+element = 11
+index = 4
+
+2, 3, 5, 7, 11, 13, 17, 23, 19, 29
+i = 5
+element = 13
+index = 5
+
+Starting from the ith element till last element do:
+select the ith element as smallest element SMALL
+and copy its index INDEX
+from (i+1)th ele to last element, compare SMALL with jth element
+if jth ele is smallesr than SMALL
+Copy jth ele into SMALL
+Copy j into INDEX
+if i and INDEX are not same:
+swap ith element with element at INDEX
+
+def selection_sort(numbers):
+for i in range(len(n)-1):
+smaller_element = array[i]
+index = i
+for j in range(i+1, len(n)):
+if array[j] < smaller_element:
+smaller_element = array[j]
+index = j
+if i != index:
+array[i], array[index] = array[index], array[i]
