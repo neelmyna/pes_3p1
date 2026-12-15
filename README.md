@@ -393,8 +393,8 @@ Day1 14-12-2026 MONDAY
 M
 N
 M > N
-M number of numbers is being transported
-Only N number of numbers are delivered
+M number of numbers is being transported from Mysuru to Mandya.
+Only N number of numbers are delivered in Mandya.
 Print the Missing numbers. If a number is missing more than once, print it once.
 
 Read M
@@ -525,3 +525,76 @@ smaller_element = array[j]
 index = j
 if i != index:
 array[i], array[index] = array[index], array[i]
+
+---
+# Phase-2 Day-2 Tuesday 15-12-2026
+
+## Merge Sort
+
+Divide and Conquer Approach
+
+23, 43, 22, 11, 12, 5, 0, 9, 15, 40, 4
+
+23, 43, 22, 11, 12     5, 0, 9, 15, 40, 4
+
+23 43    22 11 12
+
+23    43    22 11 12
+
+23    43    22    11 12
+23    43    22    11    12   5 0 9    15 40 4
+23    43    22    11    12   5   0 9    15 40 4
+23    43    22    11    12   5   0    9    15 40 4
+23    43    22    11    12   5   0    9    15    40 4
+23    43    22    11    12   5   0    9    15    40    4
+                                            
+23 43     11 22    5 12    0 9     15 40    4
+
+11 22 23 43      0 5 9 12       4 15 40
+
+0 5 9 11 12 22 23 43     4 15 40
+i                        j
+
+0 4 5 9 11 12 15 22 23 40 43
+k
+
+
+Read the data in an array/list
+
+## Divide Step:
+```
+Keep on dividing the array until each array is left with single element
+```
+
+## Conquer Step:
+```
+Assume the arrays to be merged are pointed by i and j
+And the merged array with pointer k
+Keep adding the elements in incresaing order
+If any one of the i or j array exhausts then copy remaining elements from the other array
+Repeat this procedure Recursively until all the arrays are merged into a single array
+```
+
+merge(array1, array2):
+    i = 0
+    j = 0
+    merged_array = []
+    k = 0
+    while i < len(array1) and j < len(array2):
+        if array1[i] < array2[j]:
+            merged_array[k] = array1[i]
+            i++
+        else:
+            merged_array[k] = array1[j]
+            j++
+        k++
+    merged_array.extend(array1[i:])
+    merged_array.extend(array2[j:])
+
+
+merge_sort(array, low, high):
+    if low < high:
+        mid = (low + high) // 2
+        array1 = merge_sort(array, low, mid)
+        array2 = merge_sort(array, mid+1, high)
+        merge(array1, array2)

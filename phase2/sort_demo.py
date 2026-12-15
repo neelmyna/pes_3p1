@@ -1,7 +1,7 @@
 import sys
-import bubbleSort
+from selectionSort import selection_sort
 
 numbers = [int(element) for element in sys.argv[1:] ]
 print('Numbers before Sorting: ', numbers)
-bubbleSort.bubble_sort(numbers) # Call by Reference
+selection_sort(numbers) # Call by Reference
 print('Numbers after Sorting: ', numbers)
