@@ -591,10 +591,65 @@ merge(array1, array2):
     merged_array.extend(array1[i:])
     merged_array.extend(array2[j:])
 
-
 merge_sort(array, low, high):
     if low < high:
         mid = (low + high) // 2
         array1 = merge_sort(array, low, mid)
         array2 = merge_sort(array, mid+1, high)
         merge(array1, array2)
+
+The Divide algorithm has O(LogN) efficiency
+The conquer step has O(N) efficiency
+Thus the merge sort has O(N LogN) efficiency
+
+Note that in both the best and worst case scenarios, the divide job is the same.
+The Conquer step too has same amount work to do.
+Thus Merge sort has same efficiency for both best and worst cases.
+
+Hence Merge Sort has a synonym named STABLE SORTING TECHNIQUE.
+---
+
+# Insertion Sort
+
+23  45  76  12  21  10  20  30  5  15
+23
+23  45
+23  45  76
+12  23  45  76 
+12  21  23  45  76
+10  12  21  23  45  76  
+10  12  20  21  23  45  76  
+10  12  20  21  23  30  45  76
+ 5  10  12  20  21  23  30  45  76
+ 5  10  12  15  20  21  23  30  45  76
+
+
+the outer for loop accesses each ele in the unsorted array
+the inner while loop shifts elements in the sorted array
+
+ Read N
+ Read N elements of the array
+ for each element in the array starting from 2nd element:
+    copy ith element into TEMP
+    j = i-1
+    while j >= 0 and TEMP < array[j]:
+        array[j+1] = array[j]
+        j--
+    array[j+1] = TEMP
+
+5  10  12  15  20  21  23  30  45  76
+5
+5  10  12  15  20  21  23  30  45  76
+
+BCE of Insertion sort is O(N)
+WCE of Insertion sort is O(N2)
+
+Worst Possible Case:
+5  10  12  15  20  21  23  30  45  76
+5
+10  5
+12  10  5
+20  15  12  10  5
+---
+Implement title method of string class.
+Make only the 1st letter of every word in the string upper case.
