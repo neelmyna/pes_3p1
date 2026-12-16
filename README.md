@@ -527,6 +527,7 @@ if i != index:
 array[i], array[index] = array[index], array[i]
 
 ---
+
 # Phase-2 Day-2 Tuesday 15-12-2026
 
 ## Merge Sort
@@ -535,38 +536,39 @@ Divide and Conquer Approach
 
 23, 43, 22, 11, 12, 5, 0, 9, 15, 40, 4
 
-23, 43, 22, 11, 12     5, 0, 9, 15, 40, 4
+23, 43, 22, 11, 12 5, 0, 9, 15, 40, 4
 
-23 43    22 11 12
+23 43 22 11 12
 
-23    43    22 11 12
+23 43 22 11 12
 
-23    43    22    11 12
-23    43    22    11    12   5 0 9    15 40 4
-23    43    22    11    12   5   0 9    15 40 4
-23    43    22    11    12   5   0    9    15 40 4
-23    43    22    11    12   5   0    9    15    40 4
-23    43    22    11    12   5   0    9    15    40    4
-                                            
-23 43     11 22    5 12    0 9     15 40    4
+23 43 22 11 12
+23 43 22 11 12 5 0 9 15 40 4
+23 43 22 11 12 5 0 9 15 40 4
+23 43 22 11 12 5 0 9 15 40 4
+23 43 22 11 12 5 0 9 15 40 4
+23 43 22 11 12 5 0 9 15 40 4
 
-11 22 23 43      0 5 9 12       4 15 40
+23 43 11 22 5 12 0 9 15 40 4
 
-0 5 9 11 12 22 23 43     4 15 40
-i                        j
+11 22 23 43 0 5 9 12 4 15 40
+
+0 5 9 11 12 22 23 43 4 15 40
+i j
 
 0 4 5 9 11 12 15 22 23 40 43
 k
 
-
 Read the data in an array/list
 
 ## Divide Step:
+
 ```
 Keep on dividing the array until each array is left with single element
 ```
 
 ## Conquer Step:
+
 ```
 Assume the arrays to be merged are pointed by i and j
 And the merged array with pointer k
@@ -576,27 +578,27 @@ Repeat this procedure Recursively until all the arrays are merged into a single 
 ```
 
 merge(array1, array2):
-    i = 0
-    j = 0
-    merged_array = []
-    k = 0
-    while i < len(array1) and j < len(array2):
-        if array1[i] < array2[j]:
-            merged_array[k] = array1[i]
-            i++
-        else:
-            merged_array[k] = array1[j]
-            j++
-        k++
-    merged_array.extend(array1[i:])
-    merged_array.extend(array2[j:])
+i = 0
+j = 0
+merged_array = []
+k = 0
+while i < len(array1) and j < len(array2):
+if array1[i] < array2[j]:
+merged_array[k] = array1[i]
+i++
+else:
+merged_array[k] = array1[j]
+j++
+k++
+merged_array.extend(array1[i:])
+merged_array.extend(array2[j:])
 
 merge_sort(array, low, high):
-    if low < high:
-        mid = (low + high) // 2
-        array1 = merge_sort(array, low, mid)
-        array2 = merge_sort(array, mid+1, high)
-        merge(array1, array2)
+if low < high:
+mid = (low + high) // 2
+array1 = merge_sort(array, low, mid)
+array2 = merge_sort(array, mid+1, high)
+merge(array1, array2)
 
 The Divide algorithm has O(LogN) efficiency
 The conquer step has O(N) efficiency
@@ -606,50 +608,111 @@ Note that in both the best and worst case scenarios, the divide job is the same.
 The Conquer step too has same amount work to do.
 Thus Merge sort has same efficiency for both best and worst cases.
 
-Hence Merge Sort has a synonym named STABLE SORTING TECHNIQUE.
----
+## Hence Merge Sort has a synonym named STABLE SORTING TECHNIQUE.
 
 # Insertion Sort
 
-23  45  76  12  21  10  20  30  5  15
+23 45 76 12 21 10 20 30 5 15
 23
-23  45
-23  45  76
-12  23  45  76 
-12  21  23  45  76
-10  12  21  23  45  76  
-10  12  20  21  23  45  76  
-10  12  20  21  23  30  45  76
- 5  10  12  20  21  23  30  45  76
- 5  10  12  15  20  21  23  30  45  76
-
+23 45
+23 45 76
+12 23 45 76
+12 21 23 45 76
+10 12 21 23 45 76  
+10 12 20 21 23 45 76  
+10 12 20 21 23 30 45 76
+5 10 12 20 21 23 30 45 76
+5 10 12 15 20 21 23 30 45 76
 
 the outer for loop accesses each ele in the unsorted array
 the inner while loop shifts elements in the sorted array
 
- Read N
- Read N elements of the array
- for each element in the array starting from 2nd element:
-    copy ith element into TEMP
-    j = i-1
-    while j >= 0 and TEMP < array[j]:
-        array[j+1] = array[j]
-        j--
-    array[j+1] = TEMP
+Read N
+Read N elements of the array
+for each element in the array starting from 2nd element:
+copy ith element into TEMP
+j = i-1
+while j >= 0 and TEMP < array[j]:
+array[j+1] = array[j]
+j--
+array[j+1] = TEMP
 
-5  10  12  15  20  21  23  30  45  76
+5 10 12 15 20 21 23 30 45 76
 5
-5  10  12  15  20  21  23  30  45  76
+5 10 12 15 20 21 23 30 45 76
 
 BCE of Insertion sort is O(N)
 WCE of Insertion sort is O(N2)
 
 Worst Possible Case:
-5  10  12  15  20  21  23  30  45  76
+5 10 12 15 20 21 23 30 45 76
 5
-10  5
-12  10  5
-20  15  12  10  5
+10 5
+12 10 5
+20 15 12 10 5
+
 ---
+
 Implement title method of string class.
 Make only the 1st letter of every word in the string upper case.
+
+---
+
+##Leetcode 33 Solution
+
+class Solution:
+def search(self, nums: list[int], target: int) -> int:
+for i in range(len(nums)):
+if nums[i] == target:
+return i
+return -1
+
+---
+
+## LeetCode 55 Jump Game
+
+```
+class Solution:
+    # def canJump(self, nums: list[int]) -> bool:
+    def canJump(self, nums):
+        for i in range(len(nums)):
+            if i + nums[i] == len(nums)-1:
+                return true
+        return false
+```
+## LeetCode 41 First Missing Positive
+
+class Solution:
+    def firstMissingPositive(self, nums: list[int]) -> int:
+        temp_nums = sorted(nums)
+        j = 1
+        while i < len(nums):
+            if temp_nums[i] > 0:
+                if j != temp_nums[i]:
+                    return j
+                else:
+---
+# Phase-2 Day-3 Wednesday 16-12-2026
+
+## Stack and Queue
+
+What is a Stack?
+It is a DS that works on LIFO (FILO) Principle
+
+Applications of Stack:
+1. In ReDo UnDO in Text Editors
+2. The Functions in all programming languages work using Stack (Stack based environment)
+3. Recursion works using Stack
+4. DFS (Deapth First Search) algorithm works using Stack.
+5. All Arithmetic Expressions are evaluated using Stack. That is the expressions written iusing infix notation are 1st converted to postfix and then it is evaluated. This is to implement Broadmas rule.
+
+Menu based program to implement a Stack
+Operations on a Stack:
+push and pop
+Both operations are done on Top of the Stack
+There is only one end/entry to a Stack
+To know which element is on the top, we use a Stack Pointer
+
+Menu:
+1: Push, 2:Pop, 3:ListElements 4:TopElement 5:Exit
+
